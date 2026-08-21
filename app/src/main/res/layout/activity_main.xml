@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="MFA Compiler"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:paddingBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnPickMfa"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. Selecionar arquivo .mfa" />
+
+    <TextView
+        android:id="@+id/txtMfaPath"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:text="Nenhum arquivo selecionado"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btnPickExtensions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2. Adicionar extensões (.mfx) — opcional" />
+
+    <TextView
+        android:id="@+id/txtExtCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="16dp"
+        android:text="0 extensões adicionadas"
+        android:textSize="12sp" />
+
+    <Button
+        android:id="@+id/btnCompile"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="3. Compilar para C++" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1">
+
+        <TextView
+            android:id="@+id/txtLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textSize="12sp"
+            android:text="Log de compilação aparece aqui." />
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnShareOutput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:enabled="false"
+        android:text="4. Exportar/compartilhar projeto C++ (.zip)" />
+
+</LinearLayout>
