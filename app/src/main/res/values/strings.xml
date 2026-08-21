@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">MFA Compiler</string>
+    <string name="pick_mfa">Selecionar .mfa</string>
+    <string name="pick_extensions">Anexar extensões (.mfx)</string>
+    <string name="compile">Compilar para C++</string>
+    <string name="no_mfa_selected">Nenhum .mfa selecionado</string>
+    <string name="no_extensions_selected">Nenhuma extensão anexada</string>
+    <string name="detected_extensions_title">Extensões detectadas no .mfa:</string>
 </resources>
