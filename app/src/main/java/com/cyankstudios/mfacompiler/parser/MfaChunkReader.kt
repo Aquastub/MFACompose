@@ -20,7 +20,10 @@ import java.util.zip.Inflater
  */
 object MfaChunkReader {
 
-    private val ZLIB_SECOND_BYTES = byteArrayOf(0x01, 0x5E, 0x9C, 0xDA.toByte())
+    // Segundo byte típico de um cabeçalho zlib válido (nível de compressão).
+    // Comparado como Int (0-255) em vez de Byte pra evitar o erro clássico
+    // de "literal fora do intervalo de Byte" com valores >= 128 (0x9C, 0xDA).
+    private val ZLIB_SECOND_BYTE_CANDIDATES = intArrayOf(0x01, 0x5E, 0x9C, 0xDA)
     private const val MAX_STREAM_BYTES = 32 * 1024 * 1024 // limite de segurança por stream
 
     fun extractDecompressedStreams(bytes: ByteArray): List<ByteArray> {
@@ -28,8 +31,8 @@ object MfaChunkReader {
         var offset = 0
         while (offset < bytes.size - 1) {
             val first = bytes[offset]
-            val second = bytes[offset + 1]
-            if (first == 0x78.toByte() && ZLIB_SECOND_BYTES.contains(second)) {
+            val secondUnsigned = bytes[offset + 1].toInt() and 0xFF
+            if (first == 0x78.toByte() && ZLIB_SECOND_BYTE_CANDIDATES.contains(secondUnsigned)) {
                 val inflated = tryInflate(bytes, offset)
                 if (inflated != null && inflated.isNotEmpty()) {
                     streams += inflated
